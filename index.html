@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08040f" />
+  <title>YEDIJA ANINDYA KEVIN — Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="sakura-layer" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <img src="Yedija Kevin_ Neon Mountain Portfolio.png" alt="Yedija Anindya Kevin - Portfolio Banner" class="profile-banner" onerror="this.style.display='none'" />
+    </div>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#about">Profil</a><a href="#skills">Skill</a><a href="#projects">Proyek</a><a href="#experience">Pengalaman</a><a href="#contact">Kontak</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="about" class="card-section">
+      <h2>Profil &amp; Arah Karier</h2>
+      <p>Saya mahasiswa TRPL yang berdomisili di Boyolali, Indonesia. Arah karier saya berada di jalur <strong>Java Backend</strong>, <strong>Web Developer</strong>, serta <strong>Electronics Engineer</strong>.</p>
+      <p><strong>Alasan memilih TRPL:</strong> Melanjutkan dari SMK Elektronika Industri ke prodi informatika/TRPL membantu saya mengikuti perkembangan zaman, menggabungkan IoT/hardware dengan software, sekaligus membangun bukti keahlian, sertifikat, dan kelulusan di bidang software.</p>
+      <p><strong>Ketertarikan pada pemrograman &amp; teknologi:</strong> Melihat desain visual yang di-coding dengan rapi terasa menarik, dan bidang software juga membuka peluang kerja freelance maupun pekerjaan yang fleksibel.</p>
+      <p><strong>Tujuan beberapa tahun ke depan:</strong> Bekerja dan berkembang di bidang yang selaras dengan mata kuliah yang ditekuni serta menggabungkan pemahaman software dan elektronika.</p>
+      <p><strong>Kelebihan saat menghadapi masalah atau proyek:</strong> Meski mudah lupa, saya terbiasa mencatat waktu dan hal penting agar bisa dipakai lagi saat dibutuhkan orang lain maupun diri sendiri. Saat sudah mulai mengerjakan, saya optimistis menuntaskannya dan mencari tahu bagian mana yang bermasalah.</p>
+    </section>
+
+    <section id="skills" class="card-section">
+      <h2>Skills &amp; Tahap Belajar</h2>
+      <p>Daftar keahlian yang pernah dipelajari atau digunakan: <strong>Java</strong>, <strong>HTML</strong>, <strong>Python</strong>, <strong>MySQL / SQL</strong>, <strong>Spring Boot</strong>, <strong>Git dan GitHub</strong>, <strong>PHP</strong>, <strong>Godot</strong>, <strong>Arduino / ESP32</strong>, serta <strong>Microsoft Office</strong>, CSS, JavaScript, dan Jaringan Komputer.</p>
+      <ul class="detail-list"><li><strong>Paling dikuasai saat ini:</strong> Python.</li><li><strong>Masih dalam tahap belajar:</strong> Semua keahlian di atas masih terus saya kembangkan bertahap.</li><li><strong>Yang sering dipakai / lebih nyaman disentuh:</strong> Python, MS Office, JarKom, HTML, JavaScript, dan CSS.</li></ul>
+    </section>
+
+    <section id="projects" class="card-section">
+      <div class="section-heading-row"><div><h2>Projects &amp; Activities</h2><p class="section-intro">Dokumentasi proyek, aktivitas, dan perjalanan.</p></div><span id="project-count" class="small-count">Memuat...</span></div>
+      <div id="category-filter" class="filter-row" aria-label="Filter kategori"></div>
+      <div id="projects-grid" class="projects-grid"><p class="muted">Menghubungkan galeri...</p></div>
+      <div class="timeline-wrap"><h3 class="subheading">Timeline Kegiatan</h3><div id="project-timeline" class="timeline-list"></div></div>
+    </section>
+
+    <section id="experience" class="card-section"><h2>Pengalaman PKL</h2><ul class="detail-list"><li><strong>Maintenance di pabrik tekstil</strong> - selama 3 bulan.</li><li><strong>Engineering di Swiss-Belhotel Solo</strong> - selama 3 bulan.</li></ul></section>
+
+    <section id="contact" class="card-section">
+      <h2>Kontak &amp; Tautan</h2>
+      <ul class="contact-list">
+        <li><strong>Email:</strong> <a href="mailto:yev7199@gmail.com">yev7199@gmail.com</a></li>
+        <li><strong>No. HP:</strong> <a href="tel:088983833224">088983833224</a></li>
+        <li><strong>GitHub:</strong> <a href="https://github.com/midnight1242424-ui" target="_blank" rel="noopener noreferrer">github.com/midnight1242424-ui</a></li>
+        <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/yedija-kevin-010114374/" target="_blank" rel="noopener noreferrer">linkedin.com/in/yedija-kevin-010114374</a></li>
+        <li><strong>Instagram:</strong> <a href="https://www.instagram.com/yeca_vin1/" target="_blank" rel="noopener noreferrer">@yeca_vin1</a></li>
+      </ul>
+      <div class="interactive-bar"><button id="toggle-focus-btn" type="button">Highlight Fokus Karier</button><p id="status-note" class="status-text">Status tampilan: Normal</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>YEDIJA ANINDYA KEVIN • Web Developer Student • Boyolali, Indonesia</p></footer>
+
+  <div class="visitor-tools" aria-label="Pengaturan pengunjung">
+    <button id="theme-toggle" class="tool-button" type="button" title="Ganti suasana"><span>✦</span> Tema</button>
+    <button id="guide-open" class="tool-button" type="button" title="Buka panduan">ⓘ Panduan</button>
+    <button id="music-toggle" class="tool-button" type="button" title="Putar atau jeda musik">▶ Musik</button>
+  </div>
+
+  <audio id="site-audio" preload="none" loop></audio>
+
+  <div id="theme-menu" class="floating-panel hidden" role="dialog" aria-label="Pilih suasana">
+    <div class="panel-head"><strong>Pilih suasana</strong><button class="icon-close" data-close="theme-menu" aria-label="Tutup">×</button></div>
+    <button class="theme-choice" data-theme="purple">✦ Purple Cosmic <span>Ungu malam</span></button>
+    <button class="theme-choice" data-theme="crimson">✦ Crimson Galaxy <span>Merah gelap</span></button>
+    <button class="theme-choice" data-theme="sakura">✿ Sakura Night <span>Pink dan putih</span></button>
+  </div>
+
+  <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="modal-card guide-card"><div class="panel-head"><span class="eyebrow">WELCOME GUIDE</span><button class="icon-close" data-close="guide-modal" aria-label="Tutup">×</button></div>
+      <div class="guide-progress"><span id="guide-progress-bar"></span></div><p id="guide-step" class="muted">LANGKAH 1 DARI 4</p><h2 id="guide-title">Selamat datang!</h2><p id="guide-description">Jelajahi profil, keahlian, proyek, dan perjalanan saya melalui menu navigasi.</p>
+      <div class="modal-actions"><button id="guide-skip" class="button-quiet">Lewati</button><button id="guide-next" class="button-primary">Lanjut</button></div>
+    </div>
+  </div>
+
+  <div id="login-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <form id="login-form" class="modal-card form-card"><div class="panel-head"><div><span class="eyebrow">OWNER ACCESS</span><h2 id="login-title">Login Pemilik</h2></div><button type="button" class="icon-close" data-close="login-modal" aria-label="Tutup">×</button></div>
+      <label>Email admin<input id="login-email" type="email" autocomplete="username" required placeholder="Email admin Supabase"></label>
+      <label>Password<input id="login-password" type="password" autocomplete="current-password" required placeholder="Password admin"></label>
+      <p class="form-hint">Akses ini hanya untuk akun admin yang dibuat melalui Supabase Authentication.</p><button class="button-primary" type="submit">Masuk Dashboard</button><p id="login-message" class="form-message" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <aside id="admin-dock" class="admin-dock hidden"><strong>Owner Mode</strong><button id="admin-open" class="button-primary" type="button">⚙ Kelola Website</button><button id="admin-logout" class="button-quiet" type="button">Keluar</button></aside>
+  <button id="owner-login-open" class="owner-login-trigger" type="button">Admin</button>
+
+  <div id="admin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+    <div class="modal-card admin-card"><div class="panel-head"><div><span class="eyebrow">PORTFOLIO CONTROL CENTER</span><h2 id="admin-title">Dashboard Pemilik</h2></div><button class="icon-close" data-close="admin-modal" aria-label="Tutup">×</button></div>
+      <div class="admin-tabs"><button class="admin-tab active" data-tab="content">Konten & Galeri</button><button class="admin-tab" data-tab="music">Musik</button></div>
+      <section id="admin-tab-content" class="admin-tab-panel">
+        <form id="content-form" class="admin-form">
+          <input type="hidden" id="edit-id" />
+          <div class="form-grid"><label>Kategori<select id="content-category" required><option>IoT & Electronics</option><option>Game Development</option><option>Kegiatan Mendaki</option><option>Web Development</option><option>Dokumentasi Lainnya</option></select></label><label>Tanggal kegiatan<input id="content-date" type="date" /></label></div>
+          <label>Judul foto / proyek<input id="content-title" required maxlength="100" placeholder="Contoh: Puncak Gunung Andong" /></label>
+          <label>Lokasi / subjudul<input id="content-location" maxlength="140" placeholder="Contoh: Magelang, Jawa Tengah" /></label>
+          <label>Deskripsi / rincian<textarea id="content-description" rows="3" required placeholder="Ceritakan detail kegiatan atau proyek..."></textarea></label>
+          <label>Foto utama<input id="content-image" type="file" accept="image/*" /></label>
+          <label>File tambahan (PDF, video, dokumen, atau foto)<input id="content-files" type="file" multiple /></label>
+          <p class="form-hint">Foto utama ditampilkan di kartu galeri. File tambahan muncul sebagai tautan unduhan. Maksimum 15 MB per file pada implementasi awal.</p>
+          <div class="form-actions"><button id="content-reset" class="button-quiet" type="button">Bersihkan</button><button class="button-primary" type="submit">Simpan / Update</button></div><p id="content-message" class="form-message" aria-live="polite"></p>
+        </form>
+        <div class="admin-list-heading"><h3 class="subheading">Konten yang sudah tersimpan</h3><button id="seed-content" class="button-quiet" type="button">Buat 3 contoh proyek awal</button></div><div id="admin-content-list" class="admin-content-list"></div>
+      </section>
+      <section id="admin-tab-music" class="admin-tab-panel hidden">
+        <form id="music-form" class="admin-form"><label>Judul lagu<input id="music-title" required placeholder="Judul musik latar" /></label><label>Nama artis / sumber<input id="music-artist" placeholder="Nama artis atau keterangan" /></label><label>File audio<input id="music-file" type="file" accept="audio/*" /></label><p class="form-hint">Gunakan musik buatan sendiri, berlisensi, atau yang memang boleh dipublikasikan. Audio akan tersedia bagi semua pengunjung.</p><button class="button-primary" type="submit">Upload / Perbarui Musik</button><p id="music-message" class="form-message" aria-live="polite"></p></form><div id="music-current" class="current-music"></div><button id="music-remove" class="button-danger" type="button">Hapus musik website</button>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
