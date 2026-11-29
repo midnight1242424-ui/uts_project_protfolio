@@ -487,9 +487,67 @@ $("admin-logout").addEventListener("click", async () => {
   toast("Kamu sudah keluar dari Owner Mode.");
 });
 
-// ======================================================
 // STORAGE DAN UPLOAD FILE
-// ======================================================
+// Kompres foto otomatis sebelum diunggah.
+async function compressImage(file) {
+  // GIF dan SVG tidak dikompres agar animasi/formatnya tidak rusak.
+  if (
+    !file.type.startsWith("image/") ||
+    ["image/gif", "image/svg+xml"].includes(file.type)
+  ) {
+    return file;
+  }
+
+  const bitmap = await createImageBitmap(file);
+
+  // Batasi dimensi foto maksimal 1600 piksel.
+  const maxSize = 1600;
+  const scale = Math.min(
+    1,
+    maxSize / Math.max(bitmap.width, bitmap.height)
+  );
+
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+
+  const ctx = canvas.getContext("2d");
+
+  ctx.drawImage(
+    bitmap,
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+  bitmap.close();
+
+  // Ubah ke WebP agar ukuran file lebih kecil.
+  const blob = await new Promise(resolve => {
+    canvas.toBlob(resolve, "image/webp", 0.82);
+  });
+
+  if (!blob) {
+    throw Error("Foto gagal diproses. Coba gunakan foto lain.");
+  }
+
+  // Jika hasil kompresi justru lebih besar, gunakan file asli.
+  if (blob.size >= file.size) {
+    return file;
+  }
+
+  const originalName = file.name.replace(/\.[^.]+$/, "");
+
+  return new File(
+    [blob],
+    `${originalName}.webp`,
+    {
+      type: "image/webp",
+      lastModified: Date.now()
+    }
+  );
+}
 
 async function upload(file, path) {
   if (!isAdmin) {
@@ -518,6 +576,7 @@ async function upload(file, path) {
   };
 }
 
+
 // ======================================================
 // CRUD PORTOFOLIO
 // ======================================================
@@ -541,8 +600,12 @@ $("content-form").addEventListener("submit", async e => {
     let imagePath = old.image_path || "";
     let imageUrl = old.image_url || "";
 
-    const imageFile = $("content-image").files[0];
+  const selectedImage = $("content-image").files[0];
 
+const imageFile = selectedImage
+  ? await compressImage(selectedImage)
+  : null;
+  
     if (imageFile) {
       const newImagePath =
         `${id}/cover-${Date.now()}-${safeName(imageFile.name)}`;
