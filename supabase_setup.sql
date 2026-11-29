@@ -44,11 +44,11 @@ alter table public.site_settings enable row level security;
 -- Public can view portfolio and settings. Only the configured admin can mutate them.
 create policy "portfolio public read" on public.portfolio_items for select to anon, authenticated using (true);
 create policy "portfolio admin insert" on public.portfolio_items for insert to authenticated
-  with check (auth.uid() = 'UUID_ADMIN_DI_SINI'::uuid);
+  with check (auth.uid() = '9268e77b-2e6d-4fc2-a151-2e840202f631'::uuid);
 create policy "portfolio admin update" on public.portfolio_items for update to authenticated
-  using (auth.uid() = 'UUID_ADMIN_DI_SINI'::uuid) with check (auth.uid() = 'UUID_ADMIN_DI_SINI'::uuid);
+  using (auth.uid() = '9268e77b-2e6d-4fc2-a151-2e840202f631'::uuid) with check (auth.uid() = '9268e77b-2e6d-4fc2-a151-2e840202f631'::uuid);
 create policy "portfolio admin delete" on public.portfolio_items for delete to authenticated
-  using (auth.uid() = 'UUID_ADMIN_DI_SINI'::uuid);
+  using (auth.uid() = '9268e77b-2e6d-4fc2-a151-2e840202f631'::uuid);
 
 -- Visitors can submit reactions using a browser-generated visitor id; public reads allow totals to be calculated.
 -- This lightweight design is suitable for a personal portfolio, not high-abuse public voting.
@@ -61,11 +61,11 @@ create policy "engagement visitor update" on public.item_engagement for update t
 
 create policy "settings public read" on public.site_settings for select to anon, authenticated using (true);
 create policy "settings admin insert" on public.site_settings for insert to authenticated
-  with check (auth.uid() = 'UUID_ADMIN_DI_SINI'::uuid);
+  with check (auth.uid() = '9268e77b-2e6d-4fc2-a151-2e840202f631'::uuid);
 create policy "settings admin update" on public.site_settings for update to authenticated
-  using (auth.uid() = 'UUID_ADMIN_DI_SINI'::uuid) with check (auth.uid() = 'UUID_ADMIN_DI_SINI'::uuid);
+  using (auth.uid() = '9268e77b-2e6d-4fc2-a151-2e840202f631'::uuid) with check (auth.uid() = '9268e77b-2e6d-4fc2-a151-2e840202f631'::uuid);
 create policy "settings admin delete" on public.site_settings for delete to authenticated
-  using (auth.uid() = 'UUID_ADMIN_DI_SINI'::uuid);
+  using (auth.uid() = '9268e77b-2e6d-4fc2-a151-2e840202f631'::uuid);
 
 -- Public bucket for portfolio photos, attachments and background music.
 insert into storage.buckets (id, name, public, file_size_limit)
@@ -75,9 +75,9 @@ on conflict (id) do update set public = true, file_size_limit = 15728640;
 create policy "portfolio media public read" on storage.objects for select to anon, authenticated
   using (bucket_id = 'portfolio-media');
 create policy "portfolio media admin upload" on storage.objects for insert to authenticated
-  with check (bucket_id = 'portfolio-media' and auth.uid() = 'UUID_ADMIN_DI_SINI'::uuid);
+  with check (bucket_id = 'portfolio-media' and auth.uid() = '9268e77b-2e6d-4fc2-a151-2e840202f631'::uuid);
 create policy "portfolio media admin update" on storage.objects for update to authenticated
-  using (bucket_id = 'portfolio-media' and auth.uid() = 'UUID_ADMIN_DI_SINI'::uuid)
-  with check (bucket_id = 'portfolio-media' and auth.uid() = 'UUID_ADMIN_DI_SINI'::uuid);
+  using (bucket_id = 'portfolio-media' and auth.uid() = '9268e77b-2e6d-4fc2-a151-2e840202f631'::uuid)
+  with check (bucket_id = 'portfolio-media' and auth.uid() = '9268e77b-2e6d-4fc2-a151-2e840202f631'::uuid);
 create policy "portfolio media admin delete" on storage.objects for delete to authenticated
-  using (bucket_id = 'portfolio-media' and auth.uid() = 'UUID_ADMIN_DI_SINI'::uuid);
+  using (bucket_id = 'portfolio-media' and auth.uid() = '9268e77b-2e6d-4fc2-a151-2e840202f631'::uuid);

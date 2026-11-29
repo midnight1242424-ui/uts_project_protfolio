@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -32,36 +31,17 @@
     <section id="skills" class="card-section">
       <h2>Skills &amp; Tahap Belajar</h2>
       <p>Daftar keahlian yang pernah dipelajari atau digunakan: <strong>Java</strong>, <strong>HTML</strong>, <strong>Python</strong>, <strong>MySQL / SQL</strong>, <strong>Spring Boot</strong>, <strong>Git dan GitHub</strong>, <strong>PHP</strong>, <strong>Godot</strong>, <strong>Arduino / ESP32</strong>, serta <strong>Microsoft Office</strong>, CSS, JavaScript, dan Jaringan Komputer.</p>
-      <ul class="detail-list">
-        <li><strong>Paling dikuasai saat ini:</strong> Python.</li>
-        <li><strong>Masih dalam tahap belajar:</strong> Semua keahlian di atas masih terus saya kembangkan bertahap.</li>
-        <li><strong>Yang sering dipakai / lebih nyaman disentuh:</strong> Python, MS Office, JarKom, HTML, JavaScript, dan CSS.</li>
-      </ul>
+      <ul class="detail-list"><li><strong>Paling dikuasai saat ini:</strong> Python.</li><li><strong>Masih dalam tahap belajar:</strong> Semua keahlian di atas masih terus saya kembangkan bertahap.</li><li><strong>Yang sering dipakai / lebih nyaman disentuh:</strong> Python, MS Office, JarKom, HTML, JavaScript, dan CSS.</li></ul>
     </section>
 
     <section id="projects" class="card-section">
-      <div class="section-heading-row">
-        <div>
-          <h2>Projects &amp; Activities</h2>
-          <p class="section-intro">Dokumentasi proyek, aktivitas, dan perjalanan.</p>
-        </div>
-        <span id="project-count" class="small-count">Memuat...</span>
-      </div>
+      <div class="section-heading-row"><div><h2>Projects &amp; Activities</h2><p class="section-intro">Dokumentasi proyek, aktivitas, dan perjalanan.</p></div><span id="project-count" class="small-count">Memuat...</span></div>
       <div id="category-filter" class="filter-row" aria-label="Filter kategori"></div>
       <div id="projects-grid" class="projects-grid"><p class="muted">Menghubungkan galeri...</p></div>
-      <div class="timeline-wrap">
-        <h3 class="subheading">Timeline Kegiatan</h3>
-        <div id="project-timeline" class="timeline-list"></div>
-      </div>
+      <div class="timeline-wrap"><h3 class="subheading">Timeline Kegiatan</h3><div id="project-timeline" class="timeline-list"></div></div>
     </section>
 
-    <section id="experience" class="card-section">
-      <h2>Pengalaman PKL</h2>
-      <ul class="detail-list">
-        <li><strong>Maintenance di pabrik tekstil</strong> - selama 3 bulan.</li>
-        <li><strong>Engineering di Swiss-Belhotel Solo</strong> - selama 3 bulan.</li>
-      </ul>
-    </section>
+    <section id="experience" class="card-section"><h2>Pengalaman PKL</h2><ul class="detail-list"><li><strong>Maintenance di pabrik tekstil</strong> - selama 3 bulan.</li><li><strong>Engineering di Swiss-Belhotel Solo</strong> - selama 3 bulan.</li></ul></section>
 
     <section id="contact" class="card-section">
       <h2>Kontak &amp; Tautan</h2>
@@ -72,16 +52,11 @@
         <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/yedija-kevin-010114374/" target="_blank" rel="noopener noreferrer">linkedin.com/in/yedija-kevin-010114374</a></li>
         <li><strong>Instagram:</strong> <a href="https://www.instagram.com/yeca_vin1/" target="_blank" rel="noopener noreferrer">@yeca_vin1</a></li>
       </ul>
-      <div class="interactive-bar">
-        <button id="toggle-focus-btn" type="button">Highlight Fokus Karier</button>
-        <p id="status-note" class="status-text">Status tampilan: Normal</p>
-      </div>
+      <div class="interactive-bar"><button id="toggle-focus-btn" type="button">Highlight Fokus Karier</button><p id="status-note" class="status-text">Status tampilan: Normal</p></div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>YEDIJA ANINDYA KEVIN • Web Developer Student • Boyolali, Indonesia</p>
-  </footer>
+  <footer class="site-footer"><p>YEDIJA ANINDYA KEVIN • Web Developer Student • Boyolali, Indonesia</p></footer>
 
   <div class="visitor-tools" aria-label="Pengaturan pengunjung">
     <button id="theme-toggle" class="tool-button" type="button" title="Ganti suasana"><span>✦</span> Tema</button>
@@ -92,161 +67,49 @@
   <audio id="site-audio" preload="none" loop></audio>
 
   <div id="theme-menu" class="floating-panel hidden" role="dialog" aria-label="Pilih suasana">
-    <div class="panel-head">
-      <strong>Pilih suasana</strong>
-      <button class="icon-close" data-close="theme-menu" aria-label="Tutup">×</button>
-    </div>
+    <div class="panel-head"><strong>Pilih suasana</strong><button class="icon-close" data-close="theme-menu" aria-label="Tutup">×</button></div>
     <button class="theme-choice" data-theme="purple">✦ Purple Cosmic <span>Ungu malam</span></button>
     <button class="theme-choice" data-theme="crimson">✦ Crimson Galaxy <span>Merah gelap</span></button>
     <button class="theme-choice" data-theme="sakura">✿ Sakura Night <span>Pink dan putih</span></button>
   </div>
 
   <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-title">
-    <div class="modal-card guide-card">
-      <div class="panel-head">
-        <span class="eyebrow">WELCOME GUIDE</span>
-        <button class="icon-close" data-close="guide-modal" aria-label="Tutup">×</button>
-      </div>
-      <div class="guide-progress"><span id="guide-progress-bar"></span></div>
-      <p id="guide-step" class="muted">LANGKAH 1 DARI 4</p>
-      <h2 id="guide-title">Selamat datang!</h2>
-      <p id="guide-description">Jelajahi profil, keahlian, proyek, dan perjalanan saya melalui menu navigasi.</p>
-      <div class="modal-actions">
-        <button id="guide-skip" class="button-quiet">Lewati</button>
-        <button id="guide-next" class="button-primary">Lanjut</button>
-      </div>
+    <div class="modal-card guide-card"><div class="panel-head"><span class="eyebrow">WELCOME GUIDE</span><button class="icon-close" data-close="guide-modal" aria-label="Tutup">×</button></div>
+      <div class="guide-progress"><span id="guide-progress-bar"></span></div><p id="guide-step" class="muted">LANGKAH 1 DARI 4</p><h2 id="guide-title">Selamat datang!</h2><p id="guide-description">Jelajahi profil, keahlian, proyek, dan perjalanan saya melalui menu navigasi.</p>
+      <div class="modal-actions"><button id="guide-skip" class="button-quiet">Lewati</button><button id="guide-next" class="button-primary">Lanjut</button></div>
     </div>
   </div>
 
   <div id="login-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
-    <form id="login-form" class="modal-card form-card">
-      <div class="panel-head">
-        <div>
-          <span class="eyebrow">OWNER ACCESS</span>
-          <h2 id="login-title">Login Pemilik</h2>
-        </div>
-        <button type="button" class="icon-close" data-close="login-modal" aria-label="Tutup">×</button>
-      </div>
+    <form id="login-form" class="modal-card form-card"><div class="panel-head"><div><span class="eyebrow">OWNER ACCESS</span><h2 id="login-title">Login Pemilik</h2></div><button type="button" class="icon-close" data-close="login-modal" aria-label="Tutup">×</button></div>
       <label>Email admin<input id="login-email" type="email" autocomplete="username" required placeholder="Email admin Supabase"></label>
       <label>Password<input id="login-password" type="password" autocomplete="current-password" required placeholder="Password admin"></label>
-      <p class="form-hint">Akses ini hanya untuk akun admin yang dibuat melalui Supabase Authentication.</p>
-      <button class="button-primary" type="submit">Masuk Dashboard</button>
-      <p id="login-message" class="form-message" aria-live="polite"></p>
+      <p class="form-hint">Akses ini hanya untuk akun admin yang dibuat melalui Supabase Authentication.</p><button class="button-primary" type="submit">Masuk Dashboard</button><p id="login-message" class="form-message" aria-live="polite"></p>
     </form>
   </div>
 
-  <aside id="admin-dock" class="admin-dock hidden">
-    <strong>Owner Mode</strong>
-    <button id="admin-open" class="button-primary" type="button">⚙ Kelola Website</button>
-    <button id="admin-logout" class="button-quiet" type="button">Keluar</button>
-  </aside>
+  <aside id="admin-dock" class="admin-dock hidden"><strong>Owner Mode</strong><button id="admin-open" class="button-primary" type="button">⚙ Kelola Website</button><button id="admin-logout" class="button-quiet" type="button">Keluar</button></aside>
   <button id="owner-login-open" class="owner-login-trigger" type="button">Admin</button>
 
   <div id="admin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admin-title">
-    <div class="modal-card admin-card">
-      <div class="panel-head">
-        <div>
-          <span class="eyebrow">PORTFOLIO CONTROL CENTER</span>
-          <h2 id="admin-title">Dashboard Pemilik</h2>
-        </div>
-        <button class="icon-close" data-close="admin-modal" aria-label="Tutup">×</button>
-      </div>
-
-      <div class="admin-tabs">
-        <button class="admin-tab active" data-tab="content">Konten &amp; Galeri</button>
-        <button class="admin-tab" data-tab="music">Musik</button>
-        <button class="admin-tab" data-tab="engagement">Aktivitas Pengunjung</button>
-      </div>
-
+    <div class="modal-card admin-card"><div class="panel-head"><div><span class="eyebrow">PORTFOLIO CONTROL CENTER</span><h2 id="admin-title">Dashboard Pemilik</h2></div><button class="icon-close" data-close="admin-modal" aria-label="Tutup">×</button></div>
+      <div class="admin-tabs"><button class="admin-tab active" data-tab="content">Konten & Galeri</button><button class="admin-tab" data-tab="music">Musik</button></div>
       <section id="admin-tab-content" class="admin-tab-panel">
         <form id="content-form" class="admin-form">
           <input type="hidden" id="edit-id" />
-          <div class="form-grid">
-            <label>Kategori
-              <select id="content-category" required>
-                <option>IoT & Electronics</option>
-                <option>Game Development</option>
-                <option>Kegiatan Mendaki</option>
-                <option>Web Development</option>
-                <option>Dokumentasi Lainnya</option>
-              </select>
-            </label>
-            <label>Tanggal kegiatan<input id="content-date" type="date" /></label>
-          </div>
+          <div class="form-grid"><label>Kategori<select id="content-category" required><option>IoT & Electronics</option><option>Game Development</option><option>Kegiatan Mendaki</option><option>Web Development</option><option>Dokumentasi Lainnya</option></select></label><label>Tanggal kegiatan<input id="content-date" type="date" /></label></div>
           <label>Judul foto / proyek<input id="content-title" required maxlength="100" placeholder="Contoh: Puncak Gunung Andong" /></label>
           <label>Lokasi / subjudul<input id="content-location" maxlength="140" placeholder="Contoh: Magelang, Jawa Tengah" /></label>
           <label>Deskripsi / rincian<textarea id="content-description" rows="3" required placeholder="Ceritakan detail kegiatan atau proyek..."></textarea></label>
           <label>Foto utama<input id="content-image" type="file" accept="image/*" /></label>
           <label>File tambahan (PDF, video, dokumen, atau foto)<input id="content-files" type="file" multiple /></label>
           <p class="form-hint">Foto utama ditampilkan di kartu galeri. File tambahan muncul sebagai tautan unduhan. Maksimum 15 MB per file pada implementasi awal.</p>
-          <div class="form-actions">
-            <button id="content-reset" class="button-quiet" type="button">Bersihkan</button>
-            <button class="button-primary" type="submit">Simpan / Update</button>
-          </div>
-          <p id="content-message" class="form-message" aria-live="polite"></p>
+          <div class="form-actions"><button id="content-reset" class="button-quiet" type="button">Bersihkan</button><button class="button-primary" type="submit">Simpan / Update</button></div><p id="content-message" class="form-message" aria-live="polite"></p>
         </form>
-        <div class="admin-list-heading">
-          <h3 class="subheading">Konten yang sudah tersimpan</h3>
-          <button id="seed-content" class="button-quiet" type="button">Buat 3 contoh proyek awal</button>
-        </div>
-        <div id="admin-content-list" class="admin-content-list"></div>
+        <div class="admin-list-heading"><h3 class="subheading">Konten yang sudah tersimpan</h3><button id="seed-content" class="button-quiet" type="button">Buat 3 contoh proyek awal</button></div><div id="admin-content-list" class="admin-content-list"></div>
       </section>
-
       <section id="admin-tab-music" class="admin-tab-panel hidden">
-        <form id="music-form" class="admin-form">
-          <label>Judul lagu<input id="music-title" required placeholder="Judul musik latar" /></label>
-          <label>Nama artis / sumber<input id="music-artist" placeholder="Nama artis atau keterangan" /></label>
-          <label>File audio<input id="music-file" type="file" accept="audio/*" /></label>
-          <p class="form-hint">Gunakan musik buatan sendiri, berlisensi, atau yang memang boleh dipublikasikan. Audio akan tersedia bagi semua pengunjung.</p>
-          <button class="button-primary" type="submit">Upload / Perbarui Musik</button>
-          <p id="music-message" class="form-message" aria-live="polite"></p>
-        </form>
-        <div id="music-current" class="current-music"></div>
-        <button id="music-remove" class="button-danger" type="button">Hapus musik website</button>
-      </section>
-
-      <!-- Aktivitas Pengunjung -->
-      <section id="admin-tab-engagement" class="admin-tab-panel hidden">
-
-        <div class="engagement-dashboard-head">
-          <div>
-            <h3 class="subheading">Ringkasan Aktivitas</h3>
-            <p class="form-hint">Statistik like, reaksi emoji, dan rating dari pengunjung.</p>
-          </div>
-          <button id="engagement-refresh" class="button-primary" type="button">↻ Muat ulang</button>
-        </div>
-
-        <p id="engagement-message" class="form-message" aria-live="polite"></p>
-
-        <div id="engagement-stats" class="engagement-stats-grid"></div>
-
-        <div id="engagement-projects" class="engagement-projects"></div>
-
-        <div class="engagement-history-head">
-          <h3 class="subheading">Riwayat Interaksi Tersimpan</h3>
-          <select id="engagement-project-filter" aria-label="Filter proyek">
-            <option value="all">Semua proyek</option>
-          </select>
-        </div>
-
-        <div class="engagement-table-wrap">
-          <table class="engagement-table">
-            <thead>
-              <tr>
-                <th>Waktu tercatat</th>
-                <th>Proyek</th>
-                <th>Interaksi</th>
-                <th>ID anonim</th>
-              </tr>
-            </thead>
-            <tbody id="engagement-history">
-              <tr>
-                <td colspan="4">Belum ada data aktivitas.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
+        <form id="music-form" class="admin-form"><label>Judul lagu<input id="music-title" required placeholder="Judul musik latar" /></label><label>Nama artis / sumber<input id="music-artist" placeholder="Nama artis atau keterangan" /></label><label>File audio<input id="music-file" type="file" accept="audio/*" /></label><p class="form-hint">Gunakan musik buatan sendiri, berlisensi, atau yang memang boleh dipublikasikan. Audio akan tersedia bagi semua pengunjung.</p><button class="button-primary" type="submit">Upload / Perbarui Musik</button><p id="music-message" class="form-message" aria-live="polite"></p></form><div id="music-current" class="current-music"></div><button id="music-remove" class="button-danger" type="button">Hapus musik website</button>
       </section>
     </div>
   </div>
