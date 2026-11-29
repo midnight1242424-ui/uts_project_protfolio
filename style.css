@@ -868,3 +868,222 @@ body[data-theme="sakura"] #sakura-layer { display:block; }
     padding: 13px;
   }
 }
+
+
+/* =========================================
+   20. DASHBOARD AKTIVITAS PENGUNJUNG
+========================================= */
+
+/* Area statistik utama */
+#engagement-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 25px;
+}
+
+.engagement-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 17px 13px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(65, 35, 100, 0.48),
+    rgba(13, 7, 27, 0.9)
+  );
+
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: center;
+  transition: 0.25s ease;
+}
+
+.engagement-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 22px rgba(168, 85, 247, 0.15);
+}
+
+.engagement-stat-card span {
+  color: var(--accent);
+  font-size: 23px;
+}
+
+.engagement-stat-card strong {
+  color: #f5eaff;
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+
+.engagement-stat-card small {
+  color: #bdb0c9;
+  font-size: 11px;
+}
+
+/* Bagian aktivitas setiap proyek */
+.engagement-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 15px 0 25px;
+}
+
+.engagement-project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+
+  transition: 0.25s ease;
+}
+
+.engagement-project-card:hover {
+  border-color: var(--accent);
+  background: rgba(168, 85, 247, 0.08);
+}
+
+.engagement-project-card strong {
+  color: #f0ddff;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  margin-bottom: 3px;
+}
+
+.engagement-project-card span {
+  color: #cfc2dc;
+  font-size: 12px;
+}
+
+/* Tombol dan filter dashboard */
+#engagement-refresh {
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: linear-gradient(135deg, var(--accent-strong), #6635a8);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#engagement-refresh:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(168, 85, 247, 0.25);
+}
+
+#engagement-refresh:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  transform: none;
+}
+
+#engagement-project-filter {
+  max-width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+  background: #100b19;
+  color: #f5edfb;
+  font: inherit;
+  font-size: 12px;
+}
+
+#engagement-project-filter:focus {
+  border-color: var(--accent);
+}
+
+#engagement-message {
+  min-height: 18px;
+  margin: 10px 0;
+  color: #c4b5fd;
+  font-size: 12px;
+}
+
+/* Tabel riwayat interaksi */
+#admin-tab-engagement table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+#admin-tab-engagement th {
+  padding: 12px 10px;
+  color: var(--accent);
+  background: rgba(168, 85, 247, 0.1);
+  text-align: left;
+  white-space: nowrap;
+}
+
+#admin-tab-engagement td {
+  padding: 12px 10px;
+  color: #ddd1e8;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-wrap: anywhere;
+}
+
+#admin-tab-engagement tbody tr:hover {
+  background: rgba(168, 85, 247, 0.07);
+}
+
+#admin-tab-engagement td code {
+  color: #c4b5fd;
+  font-size: 11px;
+}
+
+/* Pembungkus tabel agar bisa digeser di HP */
+#admin-tab-engagement {
+  min-width: 0;
+}
+
+#admin-tab-engagement table {
+  display: table;
+}
+
+/* Tampilan tablet */
+@media (max-width: 900px) {
+  #engagement-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Tampilan smartphone */
+@media (max-width: 600px) {
+  #engagement-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .engagement-stat-card {
+    padding: 13px 8px;
+  }
+
+  .engagement-stat-card strong {
+    font-size: 19px;
+  }
+
+  .engagement-project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #admin-tab-engagement table {
+    min-width: 600px;
+  }
+
+  #admin-tab-engagement {
+    overflow-x: auto;
+  }
+
+  #engagement-project-filter {
+    width: 100%;
+  }
+}
