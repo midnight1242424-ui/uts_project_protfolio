@@ -794,45 +794,35 @@ body[data-theme="sakura"] #sakura-layer { display:block; }
   transform: scale(1.03);
 }
 
-/* Gambar proyek responsif */
 
-/* PROJECT GALLERY - RESPONSIVE IMAGE */
+/* PROJECT GALLERY */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 20px;
-  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
 }
 
 .project-card {
   min-width: 0;
-  width: 100%;
   overflow: hidden;
 }
 
 .project-open {
   display: block;
   width: 100%;
-  min-width: 0;
   overflow: hidden;
 }
 
 .project-image {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
-  height: auto;
+  height: 190px;
   object-fit: cover;
   object-position: center;
   border-radius: 12px;
-  transition: transform 0.3s ease;
 }
 
-.project-open:hover .project-image {
-  transform: scale(1.04);
-}
-
-/* DETAIL IMAGE - SAAT FOTO DIKLIK */
+/* FOTO SAAT DIBUKA */
 .detail-image {
   display: block;
   width: 100%;
@@ -844,7 +834,7 @@ body[data-theme="sakura"] #sakura-layer { display:block; }
   border-radius: 12px;
 }
 
-/* RESPONSIVE MOBILE */
+/* MOBILE */
 @media (max-width: 600px) {
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -852,6 +842,6 @@ body[data-theme="sakura"] #sakura-layer { display:block; }
   }
 
   .project-image {
-    aspect-ratio: 1 / 1;
+    height: 145px;
   }
 }
