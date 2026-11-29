@@ -27,9 +27,6 @@ if (focusButton && aboutSection && statusNote) {
 ========================================= */
 
 (() => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
 
   function createCanvas(id, zIndex) {
     let canvas = document.getElementById(id);
@@ -205,7 +202,6 @@ if (focusButton && aboutSection && statusNote) {
       if (p.x < 0 || p.x > width) p.vx *= -1;
       if (p.y < 0 || p.y > height) p.vy *= -1;
 
-      // Tarikan cahaya halus di sekitar kursor
       if (mouse.active) {
         const dx = mouse.x - p.x;
         const dy = mouse.y - p.y;
@@ -286,97 +282,96 @@ if (focusButton && aboutSection && statusNote) {
     mouse.active = false;
   });
 
+
 /* =========================================
    7. SMOOTH CURVED METEOR TRAIL
 ========================================= */
 
+  function drawCurvedTrail() {
+    if (meteorTrail.length < 3) return;
 
-function drawCurvedTrail() {
-  if (meteorTrail.length < 3) return;
+    const points = meteorTrail;
+    const head = points[0];
+    const tail = points[points.length - 1];
 
-  const points = meteorTrail;
-  const head = points[0];
-  const tail = points[points.length - 1];
-
-  const gradient = ctx.createLinearGradient(
-    head.x, head.y,
-    tail.x, tail.y
-  );
-
-  gradient.addColorStop(0, "#ffffff");
-  gradient.addColorStop(0.15, "#f5eaff");
-  gradient.addColorStop(0.4, "#d8b4fe");
-  gradient.addColorStop(0.75, "rgba(168,85,247,0.4)");
-  gradient.addColorStop(1, "rgba(139,92,246,0)");
-
-  ctx.save();
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  ctx.strokeStyle = gradient;
-
-  for (let i = 0; i < points.length - 1; i++) {
-    const a = points[i];
-    const b = points[i + 1];
-
-    const progress = 1 - i / points.length;
-    const fade = Math.max(0, 1 - a.age / 30);
-
-    const dx = b.x - a.x;
-    const dy = b.y - a.y;
-
-    const distance = Math.hypot(dx, dy);
-    if (distance < 0.1) continue;
-
-    // Ekor lebar di dekat kepala dan meruncing di belakang
-    const taper = Math.pow(progress, 1.4);
-
-    const middleX = (a.x + b.x) / 2;
-    const middleY = (a.y + b.y) / 2;
-
-    ctx.globalAlpha = fade;
-
-    // Kabut ungu
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.quadraticCurveTo(
-      middleX, middleY,
-      b.x, b.y
+    const gradient = ctx.createLinearGradient(
+      head.x, head.y,
+      tail.x, tail.y
     );
 
-    ctx.lineWidth = 30 * taper + 0.2;
-    ctx.strokeStyle = "rgba(168,85,247,0.35)";
-    ctx.shadowBlur = 28;
-    ctx.shadowColor = "#a855f7";
-    ctx.stroke();
+    gradient.addColorStop(0, "#ffffff");
+    gradient.addColorStop(0.15, "#f5eaff");
+    gradient.addColorStop(0.4, "#d8b4fe");
+    gradient.addColorStop(0.75, "rgba(168,85,247,0.4)");
+    gradient.addColorStop(1, "rgba(139,92,246,0)");
 
-    // Cahaya lavender
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.quadraticCurveTo(
-      middleX, middleY,
-      b.x, b.y
-    );
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
 
-    ctx.lineWidth = 17 * taper + 0.2;
-    ctx.strokeStyle = gradient;
-    ctx.shadowBlur = 20;
-    ctx.shadowColor = "#d8b4fe";
-    ctx.stroke();
+    for (let i = 0; i < points.length - 1; i++) {
+      const a = points[i];
+      const b = points[i + 1];
 
-    // Inti putih
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(b.x, b.y);
+      const progress = 1 - i / points.length;
+      const fade = Math.max(0, 1 - a.age / 30);
 
-    ctx.lineWidth = 5 * taper + 0.15;
-    ctx.strokeStyle = "rgba(255,255,255,0.85)";
-    ctx.shadowBlur = 13;
-    ctx.shadowColor = "#ffffff";
-    ctx.stroke();
+      const distance = Math.hypot(
+        b.x - a.x,
+        b.y - a.y
+      );
+
+      if (distance < 0.1) continue;
+
+      const taper = Math.pow(progress, 1.4);
+
+      const middleX = (a.x + b.x) / 2;
+      const middleY = (a.y + b.y) / 2;
+
+      ctx.globalAlpha = fade;
+
+      // Kabut ungu
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.quadraticCurveTo(
+        middleX, middleY,
+        b.x, b.y
+      );
+
+      ctx.lineWidth = 30 * taper + 0.2;
+      ctx.strokeStyle = "rgba(168,85,247,0.35)";
+      ctx.shadowBlur = 28;
+      ctx.shadowColor = "#a855f7";
+      ctx.stroke();
+
+      // Cahaya lavender
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.quadraticCurveTo(
+        middleX, middleY,
+        b.x, b.y
+      );
+
+      ctx.lineWidth = 17 * taper + 0.2;
+      ctx.strokeStyle = gradient;
+      ctx.shadowBlur = 20;
+      ctx.shadowColor = "#d8b4fe";
+      ctx.stroke();
+
+      // Inti putih
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+
+      ctx.lineWidth = 5 * taper + 0.15;
+      ctx.strokeStyle = "rgba(255,255,255,0.85)";
+      ctx.shadowBlur = 13;
+      ctx.shadowColor = "#ffffff";
+      ctx.stroke();
+    }
+
+    ctx.restore();
   }
-
-  ctx.restore();
-}
 
 
 /* =========================================
@@ -390,7 +385,6 @@ function drawCurvedTrail() {
 
     ctx.save();
 
-    // Kabut cahaya di sekitar kepala
     const glow = ctx.createRadialGradient(
       head.x, head.y, 0,
       head.x, head.y, 38
@@ -408,7 +402,6 @@ function drawCurvedTrail() {
     ctx.fillStyle = glow;
     ctx.fill();
 
-    // Inti meteor putih terang
     ctx.beginPath();
     ctx.arc(head.x, head.y, 5, 0, Math.PI * 2);
 
