@@ -1,7 +1,5 @@
 
-/* =========================================
-   1. HIGHLIGHT FOKUS KARIER
-========================================= */
+/* == 1. HIGHLIGHT FOKUS KARIER == */
 
 const focusButton = document.getElementById("toggle-focus-btn");
 const aboutSection = document.getElementById("about");
@@ -22,9 +20,7 @@ if (focusButton && aboutSection && statusNote) {
 }
 
 
-/* =========================================
-   2. COSMIC CANVAS SETUP
-========================================= */
+/* == 2. COSMIC CANVAS SET == */
 
 (() => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -79,9 +75,7 @@ if (focusButton && aboutSection && statusNote) {
   const meteorTrail = [];
 
 
-/* =========================================
-   3. RESIZE CANVAS
-========================================= */
+/* == 3. RESIZE CANVAS == */
 
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -105,9 +99,7 @@ if (focusButton && aboutSection && statusNote) {
   }
 
 
-/* =========================================
-   4. BLACK PURPLE STARFIELD
-========================================= */
+/* ==4. BLACK PURPLE STARFIELD === */
 
   function createStars() {
     stars = [];
@@ -177,9 +169,7 @@ if (focusButton && aboutSection && statusNote) {
   }
 
 
-/* =========================================
-   5. PURPLE PARTICLE NETWORK
-========================================= */
+/* === 5. PURPLE PARTICLE NETWORK === */
 
   function createParticles() {
     particles = [];
@@ -249,9 +239,7 @@ if (focusButton && aboutSection && statusNote) {
   }
 
 
-/* =========================================
-   6. METEOR POINTER TRACKING
-========================================= */
+/* == 6. METEOR POINTER TRACKING == */
 
   window.addEventListener("pointermove", event => {
     if (event.pointerType === "touch") return;
@@ -301,9 +289,7 @@ if (focusButton && aboutSection && statusNote) {
   });
 
 
-/* =========================================
-   7. SMOOTH CURVED METEOR TRAIL
-========================================= */
+/* ==7. SMOOTH CURVED METEOR TRAIL == */
 
 
 function drawCurvedTrail() {
@@ -394,9 +380,7 @@ function drawCurvedTrail() {
 }
 
 
-/* =========================================
-   8. METEOR HEAD & GLOW
-========================================= */
+/* == 8. METEOR HEAD & GLOW === */
 
   function drawMeteorHead() {
     if (meteorTrail.length === 0) return;
