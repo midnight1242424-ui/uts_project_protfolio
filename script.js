@@ -263,25 +263,14 @@ if (focusButton && aboutSection && statusNote) {
     mouse.y = y;
     mouse.active = true;
 
-    document.body.style.setProperty(
-      "--mouse-x",
-      x + "px"
-    );
+    document.body.style.setProperty("--mouse-x", x + "px");
+    document.body.style.setProperty("--mouse-y", y + "px");
 
-    document.body.style.setProperty(
-      "--mouse-y",
-      y + "px"
-    );
-
-    const last = meteorTrail[0];
-
-    if (!last || Math.hypot(x - last.x, y - last.y) > 1.5) {
-      meteorTrail.unshift({
-        x,
-        y,
-        age: 0
-      });
-    }
+    meteorTrail.unshift({
+      x,
+      y,
+      age: 0
+    });
 
     if (meteorTrail.length > 32) {
       meteorTrail.pop();
@@ -290,16 +279,12 @@ if (focusButton && aboutSection && statusNote) {
 
   window.addEventListener("blur", () => {
     mouse.active = false;
+    meteorTrail.length = 0;
   });
 
-  window.addEventListener("focus", () => {
-    mouse.active = true;
-  });
-
-  document.addEventListener("mouseleave", () => {
+  window.addEventListener("pointerleave", () => {
     mouse.active = false;
   });
-
 
 /* =========================================
    7. SMOOTH CURVED METEOR TRAIL
