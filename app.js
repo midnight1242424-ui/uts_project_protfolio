@@ -920,3 +920,200 @@ $("seed-content").addEventListener("click", async () => {
     await loadItems();
   }
 });
+
+
+/* =========================================
+   21. LEFT SIDEBAR NAVIGATION
+========================================= */
+
+body {
+  padding-left: 250px;
+}
+
+.site-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 250px;
+  z-index: 20;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 28px 18px;
+
+  background: rgba(8, 4, 19, 0.97);
+  border-right: 1px solid rgba(192, 132, 252, 0.28);
+
+  backdrop-filter: blur(18px);
+  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-brand {
+  text-align: center;
+  padding: 15px 5px 25px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sidebar-logo {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 14px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 20px;
+  background: linear-gradient(135deg, #7c3aed, #c084fc);
+  color: white;
+
+  font-size: 23px;
+  font-weight: 800;
+
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.35);
+}
+
+.sidebar-brand h2 {
+  color: #e9d5ff;
+  font-size: 17px;
+  line-height: 1.4;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.sidebar-brand p {
+  color: #a99eb7;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+.site-sidebar .nav-links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+
+  margin-top: 28px;
+  padding: 0;
+
+  background: transparent;
+  border: 0;
+}
+
+.site-sidebar .nav-links a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 13px 15px;
+
+  color: #cfc1df;
+  font-size: 14px;
+  text-decoration: none;
+
+  border-radius: 12px;
+  transition: 0.25s ease;
+}
+
+.site-sidebar .nav-links a span {
+  width: 23px;
+  color: var(--accent);
+  font-size: 19px;
+  text-align: center;
+}
+
+.site-sidebar .nav-links a:hover {
+  color: white;
+  background: rgba(168, 85, 247, 0.16);
+  transform: translateX(5px);
+}
+
+.site-sidebar .nav-links a::after {
+  display: none;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.sidebar-footer span {
+  display: block;
+  color: var(--accent);
+  font-size: 11px;
+}
+
+.sidebar-footer small {
+  color: #8f829f;
+  font-size: 10px;
+}
+
+#main-content {
+  max-width: 1250px;
+}
+
+.site-header {
+  width: 100%;
+}
+
+.owner-login-trigger,
+.admin-dock {
+  left: 265px;
+}
+
+/* Tablet dan HP */
+@media (max-width: 700px) {
+  body {
+    padding-left: 68px;
+  }
+
+  .site-sidebar {
+    width: 68px;
+    padding: 15px 7px;
+  }
+
+  .sidebar-brand {
+    padding: 8px 0 18px;
+  }
+
+  .sidebar-logo {
+    width: 45px;
+    height: 45px;
+    font-size: 16px;
+    border-radius: 13px;
+  }
+
+  .sidebar-brand h2,
+  .sidebar-brand p,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .site-sidebar .nav-links {
+    margin-top: 20px;
+    gap: 12px;
+  }
+
+  .site-sidebar .nav-links a {
+    justify-content: center;
+    padding: 12px 5px;
+    font-size: 0;
+  }
+
+  .site-sidebar .nav-links a span {
+    font-size: 21px;
+  }
+
+  .owner-login-trigger,
+  .admin-dock {
+    left: 78px;
+  }
+
+  #main-content {
+    padding: 0 12px;
+  }
+}
